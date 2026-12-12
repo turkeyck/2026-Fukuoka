@@ -261,8 +261,69 @@
       border-radius: var(--radius-lg);
       padding: 14px 14px 12px;
       box-shadow: var(--shadow-sm);
-      transition: opacity 0.2s ease, transform 0.15s ease;
+      transition: opacity 0.2s ease, transform 0.15s ease, box-shadow 0.15s ease;
       position: relative;
+      user-select: none;
+    }
+
+    .stop-card.dragging {
+      opacity: 0.92;
+      transform: scale(1.02);
+      box-shadow: 0 14px 28px rgba(15, 23, 42, 0.18);
+      border-color: var(--accent);
+      z-index: 20;
+    }
+
+    .drag-handle {
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-light);
+      border-radius: 8px;
+      cursor: grab;
+      touch-action: none;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    .drag-handle:active {
+      cursor: grabbing;
+      background: #F1F5F9;
+      color: var(--primary);
+    }
+
+    /* Segmented Tabs inside Checklist */
+    .seg-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #EAE6DC;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .seg-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      transition: all 0.16s ease;
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .shop-meta {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
     }
 
     .stop-card.done {
@@ -1020,28 +1081,71 @@
       </div>
     </section>
 
-    <!-- TAB 3: CHECKLIST -->
+    <!-- TAB 3: CHECKLIST & SHOPPING -->
     <section id="tab-checklist" class="tab-panel">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div>
-            <h2 style="margin:0; font-size:17px;">行前準備與冬日打包清單</h2>
-            <div style="font-size:12px; color:var(--ink-muted); margin-top:2px;">福岡 12 月氣溫約 5°C – 12°C，建議洋蔥式穿搭</div>
+      <div class="seg-bar">
+        <button id="segPack" class="seg-btn active" onclick="switchListMode('pack')">行前打包清單</button>
+        <button id="segShop" class="seg-btn" onclick="switchListMode('shop')">待買清單</button>
+      </div>
+
+      <!-- PACKING SUB-PANEL -->
+      <div id="subpanel-pack">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h2 style="margin:0; font-size:17px;">行前準備與冬日打包清單</h2>
+              <div style="font-size:12px; color:var(--ink-muted); margin-top:2px;">福岡 12 月氣溫約 5°C – 12°C，建議洋蔥式穿搭</div>
+            </div>
+            <div id="checkProgressText" style="font-size:14px; font-weight:800; color:var(--green);">0/0</div>
           </div>
-          <div id="checkProgressText" style="font-size:14px; font-weight:800; color:var(--green);">0/0</div>
+          <div class="progress-bar-wrap">
+            <div id="checkProgressFill" class="progress-bar-fill" style="width:0%"></div>
+          </div>
         </div>
-        <div class="progress-bar-wrap">
-          <div id="checkProgressFill" class="progress-bar-fill" style="width:0%"></div>
+
+        <div id="checklistContainer"></div>
+
+        <div class="card">
+          <div style="font-size:13px; font-weight:700; margin-bottom:8px;">新增打包物品（可指定或自訂類別）</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <select id="packCatSelect" class="text-input" onchange="toggleCustomCatInput('pack')"></select>
+            <input id="packCustomCat" class="text-input" type="text" placeholder="輸入自訂類別名稱（例如：攝影器材）" style="display:none;" />
+            <div class="inline-add" style="margin-top:0;">
+              <input id="newCheckInput" class="text-input" type="text" placeholder="物品名稱，例如：暖暖包、購物袋..." />
+              <button class="pill-btn primary" style="flex:0 0 auto; padding:0 16px;" onclick="addCheckItem()">新增</button>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div id="checklistContainer"></div>
+      <!-- SHOPPING SUB-PANEL -->
+      <div id="subpanel-shop" style="display:none;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <h2 style="margin:0; font-size:17px;">福岡待買清單</h2>
+              <div style="font-size:12px; color:var(--ink-muted); margin-top:2px;">伴手禮、藥妝、代購清單，買到就打勾！</div>
+            </div>
+            <div id="shopProgressText" style="font-size:14px; font-weight:800; color:var(--accent);">0/0</div>
+          </div>
+          <div class="progress-bar-wrap">
+            <div id="shopProgressFill" class="progress-bar-fill" style="width:0%; background:var(--accent);"></div>
+          </div>
+        </div>
 
-      <div class="card">
-        <div style="font-size:13px; font-weight:700; margin-bottom:6px;">新增自訂攜帶物品</div>
-        <div class="inline-add">
-          <input id="newCheckInput" class="text-input" type="text" placeholder="例如：暖暖包、購物袋..." />
-          <button class="pill-btn primary" style="flex:0 0 auto; padding:0 16px;" onclick="addCheckItem()">新增</button>
+        <div id="shoppingContainer"></div>
+
+        <div class="card">
+          <div style="font-size:13px; font-weight:700; margin-bottom:8px;">新增待買項目（可指定或自訂類別）</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <select id="shopCatSelect" class="text-input" onchange="toggleCustomCatInput('shop')"></select>
+            <input id="shopCustomCat" class="text-input" type="text" placeholder="輸入自訂類別（例如：機場免稅、幫朋友買）" style="display:none;" />
+            <input id="newShopInput" class="text-input" type="text" placeholder="想買的商品（例如：博多通りもん、合利他命）" />
+            <div class="inline-add" style="margin-top:0;">
+              <input id="newShopNote" class="text-input" type="text" placeholder="備註：數量 / 預估價格 / 購買地點（選填）" />
+              <button class="pill-btn accent" style="flex:0 0 auto; padding:0 16px;" onclick="addShopItem()">新增</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1245,7 +1349,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'fukuoka_trip_2026_v2';
+    const STORAGE_KEY = 'fukuoka_trip_2026_v3';
 
     const CATEGORY_META = {
       flight:  { label: '航班', cls: 'cat-flight' },
@@ -1265,7 +1369,7 @@
           dayNum: 'Day 1',
           date: '12/18 (五)',
           theme: '抵達福岡・川端通・中洲屋台',
-          subtitle: '08:00-11:15 飛抵福岡 → 飯店寄放行李 → 櫛田神社 → 鍋物 ＆ 小金ちゃん宵夜',
+          subtitle: '08:00-11:15 飛抵福岡 → 飯店寄放行李 → 櫛田神社 → 牛腸鍋 ＆ 小金ちゃん宵夜',
           stops: [
             {
               id: 's1-1', time: '08:00', cat: 'flight', done: false,
@@ -1293,9 +1397,9 @@
             },
             {
               id: 's1-5', time: '晚餐', cat: 'food', done: false,
-              title: '牛腸鍋 或 水炊鍋',
-              query: '博多 もつ鍋 水炊き',
-              note: '冬天來福岡必吃暖呼呼鍋物！牛腸鍋推薦「もつ鍋 おおやま / 楽天地」，水炊鍋推薦「博多華味鳥 / 濱田屋」。'
+              title: '牛腸鍋（もつ鍋）',
+              query: '博多 もつ鍋 おおやま 楽天地',
+              note: '冬天來福岡必吃暖呼呼博多牛腸鍋！推薦名店：「もつ鍋 おおやま」、「もつ鍋 楽天地」、「やま中」。'
             },
             {
               id: 's1-6', time: '宵夜', cat: 'food', done: false,
@@ -1437,6 +1541,12 @@
         { id: 'c8', cat: '冬季穿搭', text: '發熱衣、圍巾、手套、好走的防滑鞋', done: false },
         { id: 'c9', cat: '藥品與小物', text: '常備藥品、護唇膏、保濕乳液（日本冬天很乾）', done: false },
         { id: 'c10', cat: '藥品與小物', text: '摺疊購物袋（日本塑膠袋皆需付費）', done: false }
+      ],
+      shoppingList: [
+        { id: 'sh1', cat: '福岡伴手禮', text: '博多通りもん（博多通饅頭）', note: '博多站 Ming / 機場皆有', done: false },
+        { id: 'sh2', cat: '福岡伴手禮', text: '福太郎 めんべい（明太子仙貝）', note: '原味 / 辣味 / 蔥味', done: false },
+        { id: 'sh3', cat: '福岡伴手禮', text: 'PRESS BUTTER SAND 甘王草莓限定款', note: '九州限定口味', done: false },
+        { id: 'sh4', cat: '藥妝與日用品', text: '護唇膏 / 休足時間 / 常備藥', note: '天神 / 博多藥妝店（滿 ¥5,500 免稅）', done: false }
       ]
     };
 
@@ -1456,7 +1566,21 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.days)) return parsed;
+          if (parsed && Array.isArray(parsed.days)) {
+            if (!Array.isArray(parsed.shoppingList)) {
+              parsed.shoppingList = JSON.parse(JSON.stringify(DEFAULT_DATA.shoppingList));
+            }
+            return parsed;
+          }
+        }
+        // Migrate checklist & fxRate from v2 if present while applying latest default itinerary
+        const oldRaw = localStorage.getItem('fukuoka_trip_2026_v2');
+        if (oldRaw) {
+          const old = JSON.parse(oldRaw);
+          const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
+          if (Array.isArray(old.checklist)) fresh.checklist = old.checklist;
+          if (old.fxRate) fresh.fxRate = old.fxRate;
+          return fresh;
         }
       } catch (e) {}
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -1534,10 +1658,10 @@
         return;
       }
 
-      list.innerHTML = day.stops.map(stop => {
+      list.innerHTML = day.stops.map((stop, idx) => {
         const cat = CATEGORY_META[stop.cat] || CATEGORY_META.spot;
         return `
-          <article class="stop-card ${stop.done ? 'done' : ''}">
+          <article class="stop-card ${stop.done ? 'done' : ''}" data-stop-id="${stop.id}" data-index="${idx}">
             <div class="stop-top">
               <button class="check-btn" aria-label="標記完成" onclick="toggleStopDone('${stop.id}')">
                 ${stop.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
@@ -1546,6 +1670,9 @@
                 <div class="stop-meta">
                   <span class="stop-time">${escapeHtml(stop.time || '--:--')}</span>
                   <span class="cat-tag ${cat.cls}">${cat.label}</span>
+                  <span class="drag-handle" title="按住上下拖曳調整順序" aria-label="拖曳排序" onpointerdown="startStopDrag(event, '${stop.id}')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>
+                  </span>
                 </div>
                 <h3 class="stop-title">${escapeHtml(stop.title)}</h3>
                 ${stop.query ? `<div class="stop-jp">${escapeHtml(stop.query)}</div>` : ''}
@@ -1565,6 +1692,61 @@
           </article>
         `;
       }).join('');
+    }
+
+    /* Touch & Mouse Drag-to-Reorder Stops */
+    let dragState = null;
+
+    function startStopDrag(e, stopId) {
+      e.preventDefault();
+      const list = document.getElementById('timelineList');
+      const card = list.querySelector(`[data-stop-id="${stopId}"]`);
+      if (!card) return;
+      card.classList.add('dragging');
+      dragState = { stopId, card, list };
+
+      window.addEventListener('pointermove', onStopDragMove, { passive: false });
+      window.addEventListener('pointerup', onStopDragEnd);
+      window.addEventListener('pointercancel', onStopDragEnd);
+    }
+
+    function onStopDragMove(e) {
+      if (!dragState) return;
+      e.preventDefault();
+      const { card, list } = dragState;
+      const cards = Array.from(list.querySelectorAll('.stop-card'));
+      const y = e.clientY;
+
+      for (const other of cards) {
+        if (other === card) continue;
+        const rect = other.getBoundingClientRect();
+        const mid = rect.top + rect.height / 2;
+        if (y < mid && other.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING) {
+          list.insertBefore(card, other);
+          break;
+        } else if (y > mid && other.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_PRECEDING) {
+          list.insertBefore(card, other.nextSibling);
+          break;
+        }
+      }
+    }
+
+    function onStopDragEnd() {
+      if (!dragState) return;
+      const { card, list } = dragState;
+      card.classList.remove('dragging');
+      window.removeEventListener('pointermove', onStopDragMove);
+      window.removeEventListener('pointerup', onStopDragEnd);
+      window.removeEventListener('pointercancel', onStopDragEnd);
+
+      const newOrderIds = Array.from(list.querySelectorAll('.stop-card')).map(el => el.dataset.stopId);
+      const day = appState.days[appState.activeDay];
+      const byId = Object.fromEntries(day.stops.map(s => [s.id, s]));
+      day.stops = newOrderIds.map(id => byId[id]).filter(Boolean);
+      dragState = null;
+      saveState();
+      renderItinerary();
+      showToast('已更新行程順序');
     }
 
     function selectDay(idx) {
@@ -1633,7 +1815,6 @@
       } else {
         day.stops.push({ id: 's-' + Date.now(), done: false, ...payload });
       }
-      day.stops.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
       saveState();
       renderItinerary();
       closeModal('stopModal');
@@ -1651,13 +1832,49 @@
       showToast('已刪除行程');
     }
 
-    /* Checklist */
+    /* Checklist & Shopping List */
+    function switchListMode(mode) {
+      document.getElementById('segPack').classList.toggle('active', mode === 'pack');
+      document.getElementById('segShop').classList.toggle('active', mode === 'shop');
+      document.getElementById('subpanel-pack').style.display = mode === 'pack' ? 'block' : 'none';
+      document.getElementById('subpanel-shop').style.display = mode === 'shop' ? 'block' : 'none';
+    }
+
+    function populateCatSelect(type, items, defaults) {
+      const sel = document.getElementById(type + 'CatSelect');
+      const prev = sel.value;
+      const cats = Array.from(new Set([...defaults, ...items.map(i => i.cat).filter(Boolean)]));
+      sel.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">類別：${escapeHtml(c)}</option>`).join('') +
+        `<option value="__custom__">＋ 自訂新類別...</option>`;
+      if (prev && (cats.includes(prev) || prev === '__custom__')) {
+        sel.value = prev;
+      }
+      toggleCustomCatInput(type);
+    }
+
+    function toggleCustomCatInput(type) {
+      const sel = document.getElementById(type + 'CatSelect');
+      const customInput = document.getElementById(type + 'CustomCat');
+      customInput.style.display = sel.value === '__custom__' ? 'block' : 'none';
+    }
+
+    function resolveSelectedCategory(type, fallback) {
+      const sel = document.getElementById(type + 'CatSelect');
+      if (sel.value === '__custom__') {
+        const custom = document.getElementById(type + 'CustomCat').value.trim();
+        return custom || fallback;
+      }
+      return sel.value || fallback;
+    }
+
     function renderChecklist() {
       const items = appState.checklist;
       const done = items.filter(i => i.done).length;
       document.getElementById('checkProgressText').textContent = `${done}/${items.length}`;
       const pct = items.length ? Math.round((done / items.length) * 100) : 0;
       document.getElementById('checkProgressFill').style.width = pct + '%';
+
+      populateCatSelect('pack', items, ['證件與金融', '網路與電子', '冬季穿搭', '藥品與小物']);
 
       const groups = {};
       items.forEach(item => {
@@ -1674,6 +1891,7 @@
             <div class="check-row ${item.done ? 'checked' : ''}">
               <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')" />
               <span class="check-label" onclick="toggleCheckItem('${item.id}')">${escapeHtml(item.text)}</span>
+              <button class="subtle-btn" style="padding:4px 7px; font-size:11px;" onclick="changeCheckCategory('${item.id}')">分類</button>
               <button class="subtle-btn" style="padding:4px 7px; font-size:11px;" onclick="removeCheckItem('${item.id}')">✕</button>
             </div>
           `).join('')}
@@ -1690,21 +1908,133 @@
       }
     }
 
+    function changeCheckCategory(id) {
+      const item = appState.checklist.find(i => i.id === id);
+      if (!item) return;
+      const next = prompt('修改此項目的類別名稱：', item.cat || '');
+      if (next === null) return;
+      const trimmed = next.trim();
+      if (trimmed) {
+        item.cat = trimmed;
+        saveState();
+        renderChecklist();
+        showToast('已更新類別');
+      }
+    }
+
     function addCheckItem() {
       const input = document.getElementById('newCheckInput');
       const text = input.value.trim();
       if (!text) return;
-      appState.checklist.push({ id: 'c-' + Date.now(), cat: '自訂項目', text, done: false });
+      const cat = resolveSelectedCategory('pack', '自訂項目');
+      appState.checklist.push({ id: 'c-' + Date.now(), cat, text, done: false });
       input.value = '';
+      if (document.getElementById('packCatSelect').value === '__custom__') {
+        document.getElementById('packCustomCat').value = '';
+        document.getElementById('packCatSelect').value = cat;
+      }
       saveState();
       renderChecklist();
-      showToast('已新增到打包清單');
+      showToast(`已新增至「${cat}」`);
     }
 
     function removeCheckItem(id) {
       appState.checklist = appState.checklist.filter(i => i.id !== id);
       saveState();
       renderChecklist();
+    }
+
+    function renderShoppingList() {
+      const items = appState.shoppingList || [];
+      const done = items.filter(i => i.done).length;
+      document.getElementById('shopProgressText').textContent = `${done}/${items.length}`;
+      const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+      document.getElementById('shopProgressFill').style.width = pct + '%';
+
+      populateCatSelect('shop', items, ['福岡伴手禮', '藥妝與日用品', '服飾與雜貨', '幫親友代購']);
+
+      const groups = {};
+      items.forEach(item => {
+        const g = item.cat || '待買項目';
+        if (!groups[g]) groups[g] = [];
+        groups[g].push(item);
+      });
+
+      const container = document.getElementById('shoppingContainer');
+      if (!items.length) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:var(--ink-muted);">目前沒有待買項目，在下方新增想買的伴手禮或藥妝吧！</div>`;
+        return;
+      }
+
+      container.innerHTML = Object.entries(groups).map(([cat, list]) => `
+        <div class="card" style="padding:12px 16px;">
+          <div style="font-size:13px; font-weight:700; color:var(--accent); margin-bottom:4px;">${escapeHtml(cat)}</div>
+          ${list.map(item => `
+            <div class="check-row ${item.done ? 'checked' : ''}">
+              <input type="checkbox" style="accent-color:var(--accent);" ${item.done ? 'checked' : ''} onchange="toggleShopItem('${item.id}')" />
+              <div class="check-label" onclick="toggleShopItem('${item.id}')">
+                <div>${escapeHtml(item.text)}</div>
+                ${item.note ? `<div class="shop-meta">${escapeHtml(item.note)}</div>` : ''}
+              </div>
+              <button class="subtle-btn" style="padding:4px 7px; font-size:11px;" onclick="changeShopCategory('${item.id}')">分類</button>
+              <button class="subtle-btn" style="padding:4px 7px; font-size:11px;" onclick="removeShopItem('${item.id}')">✕</button>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function toggleShopItem(id) {
+      const item = appState.shoppingList.find(i => i.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderShoppingList();
+      }
+    }
+
+    function changeShopCategory(id) {
+      const item = appState.shoppingList.find(i => i.id === id);
+      if (!item) return;
+      const next = prompt('修改此待買項目的類別名稱：', item.cat || '');
+      if (next === null) return;
+      const trimmed = next.trim();
+      if (trimmed) {
+        item.cat = trimmed;
+        saveState();
+        renderShoppingList();
+        showToast('已更新待買類別');
+      }
+    }
+
+    function addShopItem() {
+      const input = document.getElementById('newShopInput');
+      const noteInput = document.getElementById('newShopNote');
+      const text = input.value.trim();
+      if (!text) return;
+      const cat = resolveSelectedCategory('shop', '待買項目');
+      appState.shoppingList.push({
+        id: 'sh-' + Date.now(),
+        cat,
+        text,
+        note: noteInput.value.trim(),
+        done: false
+      });
+      input.value = '';
+      noteInput.value = '';
+      if (document.getElementById('shopCatSelect').value === '__custom__') {
+        document.getElementById('shopCustomCat').value = '';
+        document.getElementById('shopCatSelect').value = cat;
+      }
+      saveState();
+      renderShoppingList();
+      showToast(`已加入待買清單「${cat}」`);
+    }
+
+    function removeShopItem(id) {
+      appState.shoppingList = appState.shoppingList.filter(i => i.id !== id);
+      saveState();
+      renderShoppingList();
     }
 
     /* Currency Converter */
@@ -1774,10 +2104,12 @@
         try {
           const data = JSON.parse(reader.result);
           if (!Array.isArray(data.days)) throw new Error('Invalid');
+          if (!Array.isArray(data.shoppingList)) data.shoppingList = JSON.parse(JSON.stringify(DEFAULT_DATA.shoppingList));
           appState = data;
           saveState();
           renderItinerary();
           renderChecklist();
+          renderShoppingList();
           initFx();
           showToast('已成功匯入行程備份');
         } catch (e) {
@@ -1935,6 +2267,7 @@
     updateOnlineStatus();
     renderItinerary();
     renderChecklist();
+    renderShoppingList();
     renderPhrases();
     renderHotelPrivateData();
     initFx();
