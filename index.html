@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>福岡冬日之旅 2026｜離線旅遊行程</title>
+
+  <!-- PWA & Mobile App Meta -->
+  <meta name="theme-color" content="#1E293B" />
+  <meta name="description" content="2026/12/18–12/22 福岡 5 天 4 夜離線旅遊 App，含航班、Richmond Hotel 博多站前憑證、每日行程與 Google Maps 導航。" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="福岡旅遊" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FFFFFF;
+      --surface-soft: #FBF9F5;
+      --ink: #1E293B;
+      --ink-muted: #64748B;
+      --ink-light: #94A3B8;
+      --border: #E7E2D8;
+      --primary: #1E293B;
+      --accent: #D94E3B;
+      --accent-soft: #FDF0EE;
+      --gold: #B8862D;
+      --gold-soft: #FBF5E8;
+      --green: #247A57;
+      --green-soft: #E9F6F0;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      overscroll-behavior-y: none;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      padding: 0;
+    }
+
+    /* App Shell */
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      background: var(--bg);
+      position: relative;
+      padding-bottom: calc(84px + var(--safe-bottom));
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(145deg, #1E293B 0%, #0F172A 100%);
+      color: #F8FAFC;
+      padding: calc(16px + var(--safe-top)) 18px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .trip-title-wrap h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trip-subtitle {
+      font-size: 12px;
+      color: #CBD5E1;
+      margin-top: 2px;
+      letter-spacing: 0.3px;
+    }
+
+    .net-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .net-badge.online {
+      background: rgba(36, 122, 87, 0.28);
+      color: #A7F3D0;
+      border: 1px solid rgba(167, 243, 208, 0.25);
+    }
+
+    .net-badge.offline {
+      background: rgba(217, 119, 6, 0.28);
+      color: #FDE68A;
+      border: 1px solid rgba(253, 230, 138, 0.3);
+    }
+
+    .net-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Main Content */
+    .tab-panel {
+      display: none;
+      padding: 16px 16px 24px;
+      animation: fadeIn 0.18s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Day Selector Pills */
+    .day-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 2px 2px 10px;
+      margin: 0 -4px 10px;
+      scrollbar-width: none;
+    }
+    .day-strip::-webkit-scrollbar { display: none; }
+
+    .day-pill {
+      flex: 0 0 auto;
+      min-width: 74px;
+      padding: 9px 12px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.18s ease;
+    }
+
+    .day-pill .d-num {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .day-pill .d-date {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .day-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(30, 41, 59, 0.2);
+    }
+
+    .day-pill.active .d-num { color: #FFFFFF; }
+    .day-pill.active .d-date { color: #CBD5E1; }
+
+    /* Day Banner */
+    .day-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .day-banner-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .day-banner-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .day-progress {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+      background: var(--green-soft);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Timeline Stop Card */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .stop-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px 12px;
+      box-shadow: var(--shadow-sm);
+      transition: opacity 0.2s ease, transform 0.15s ease;
+      position: relative;
+    }
+
+    .stop-card.done {
+      opacity: 0.68;
+      background: var(--surface-soft);
+    }
+
+    .stop-card.done .stop-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .stop-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .check-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.18s ease;
+      color: #FFFFFF;
+    }
+
+    .stop-card.done .check-btn {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .stop-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .stop-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .stop-time {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      background: #F1F5F9;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .cat-flight { background: #E0E7FF; color: #3730A3; }
+    .cat-transit { background: #E0F2FE; color: #0369A1; }
+    .cat-hotel { background: #F3E8FF; color: #6B21A8; }
+    .cat-food { background: #FFEDD5; color: #C2410C; }
+    .cat-spot { background: #FEE2E2; color: #B91C1C; }
+    .cat-shop { background: #FEF3C7; color: #B45309; }
+
+    .stop-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .stop-jp {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .stop-note {
+      font-size: 13px;
+      color: #475569;
+      margin: 8px 0 0;
+      padding: 8px 10px;
+      background: #F8FAFC;
+      border-left: 3px solid #CBD5E1;
+      border-radius: 0 8px 8px 0;
+      white-space: pre-line;
+    }
+
+    .stop-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(217, 78, 59, 0.28);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .map-btn:active { transform: scale(0.97); }
+
+    .map-btn.secondary {
+      background: var(--primary);
+      box-shadow: 0 2px 8px rgba(30, 41, 59, 0.22);
+    }
+
+    .icon-action-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .subtle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: #F1F5F9;
+    }
+    .subtle-btn:active { background: #E2E8F0; }
+
+    .add-stop-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: var(--radius-lg);
+      border: 2px dashed #CBD5E1;
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--ink-muted);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .add-stop-btn:active { background: #FFFFFF; border-color: var(--primary); color: var(--primary); }
+
+    /* Cards for Flights & Hotel */
+    .section-heading {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin: 18px 2px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .section-heading:first-child { margin-top: 2px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 12px;
+    }
+
+    /* Boarding Pass */
+    .flight-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .flight-head {
+      background: #1E293B;
+      color: #FFFFFF;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .flight-head.return {
+      background: #334155;
+    }
+
+    .flight-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+    }
+
+    .flight-body {
+      padding: 16px;
+    }
+
+    .flight-route {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .airport-code {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    .airport-time {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .airport-name {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .flight-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+
+    .flight-line {
+      width: 64px;
+      height: 2px;
+      background: repeating-linear-gradient(90deg, #94A3B8 0 4px, transparent 4px 8px);
+      position: relative;
+    }
+
+    .flight-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+    }
+
+    .meta-kv span {
+      display: block;
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+    .meta-kv strong {
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .flight-footer {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Hotel Card */
+    .res-box {
+      background: var(--green-soft);
+      border: 1px solid #B7E4D0;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .res-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: 0.6px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #F1F5F9;
+      color: var(--ink);
+      flex: 1 1 auto;
+    }
+    .pill-btn.primary { background: var(--primary); color: #FFFFFF; }
+    .pill-btn.accent { background: var(--accent); color: #FFFFFF; }
+    .pill-btn.gold { background: var(--gold-soft); color: #8A5D12; border: 1px solid #EAD7B0; }
+
+    /* Checklist */
+    .progress-bar-wrap {
+      background: #E2E8F0;
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 4px;
+      border-bottom: 1px solid #F1EFEA;
+    }
+    .check-row:last-child { border-bottom: none; }
+
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--green);
+      flex-shrink: 0;
+    }
+
+    .check-row.checked .check-label {
+      text-decoration: line-through;
+      color: var(--ink-light);
+    }
+
+    .check-label { flex: 1; font-size: 14px; }
+
+    .inline-add {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      outline: none;
+    }
+    .text-input:focus { border-color: var(--primary); }
+
+    /* Currency & Phrases */
+    .fx-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .fx-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 18px;
+      font-weight: 700;
+      text-align: right;
+      background: #F8FAFC;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .phrase-card {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .phrase-card:last-child { margin-bottom: 0; }
+    .phrase-zh { font-size: 12px; color: var(--ink-muted); }
+    .phrase-jp { font-size: 16px; font-weight: 700; margin-top: 2px; }
+    .phrase-romaji { font-size: 11px; color: var(--ink-light); margin-top: 2px; }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 540px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px calc(8px + var(--safe-bottom));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-light);
+      padding: 4px 0;
+      transition: color 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+    }
+
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      z-index: 60;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 18px 18px calc(18px + var(--safe-bottom));
+      box-shadow: var(--shadow-md);
+      animation: slideUp 0.2s ease-out;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .modal-header h3 { margin: 0; font-size: 17px; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .voucher-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .taxi-card {
+      background: #1E293B;
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .taxi-jp-name {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.35;
+      margin: 10px 0;
+    }
+    .taxi-jp-addr {
+      font-size: 18px;
+      color: #E2E8F0;
+      line-height: 1.5;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(74px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: rgba(15, 23, 42, 0.94);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      max-width: 90vw;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="trip-title-wrap">
+          <h1>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E85D4A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M6 10h12"/><path d="M8 6v14"/><path d="M16 6v14"/><path d="M12 6v4"/></svg>
+            福岡冬日之旅
+          </h1>
+          <div class="trip-subtitle">2026/12/18 (五) – 12/22 (二) · 5天4夜</div>
+        </div>
+        <div id="netBadge" class="net-badge online">
+          <span class="net-dot"></span>
+          <span id="netText">已連線</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- TAB 1: ITINERARY -->
+    <main id="tab-itinerary" class="tab-panel active">
+      <div id="dayStrip" class="day-strip"></div>
+      <div id="dayBanner" class="day-banner"></div>
+      <div id="timelineList" class="timeline-list"></div>
+      <button class="add-stop-btn" onclick="openStopModal()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        新增這天的行程
+      </button>
+    </main>
+
+    <!-- TAB 2: FLIGHTS & HOTEL -->
+    <section id="tab-booking" class="tab-panel">
+      <div class="section-heading">
+        <span>航班資訊</span>
+        <span>皆為當地時間</span>
+      </div>
+
+      <!-- Outbound Flight -->
+      <div class="card flight-card">
+        <div class="flight-head">
+          <span>去程 · 2026/12/18 (週五)</span>
+          <span class="flight-badge">長榮航空 BR106</span>
+        </div>
+        <div class="flight-body">
+          <div class="flight-route">
+            <div>
+              <div class="airport-code">TPE</div>
+              <div class="airport-time">08:00</div>
+              <div class="airport-name">臺灣桃園國際機場 T2</div>
+            </div>
+            <div class="flight-mid">
+              <span>2 小時 15 分</span>
+              <div class="flight-line"></div>
+              <span>直飛 · 含餐點</span>
+            </div>
+            <div>
+              <div class="airport-code">FUK</div>
+              <div class="airport-time">11:15</div>
+              <div class="airport-name">福岡機場 國際線 I</div>
+            </div>
+          </div>
+          <div class="flight-meta-grid">
+            <div class="meta-kv"><span>艙等</span><strong>經濟艙</strong></div>
+            <div class="meta-kv"><span>機型</span><strong>波音 787-10 (大型)</strong></div>
+            <div class="meta-kv"><span>出發航廈</span><strong>桃園機場 第二航廈 (T2)</strong></div>
+            <div class="meta-kv"><span>抵達航廈</span><strong>福岡機場 國際線航廈</strong></div>
+          </div>
+          <div class="flight-footer">
+            <button class="pill-btn accent" onclick="openGoogleMap('臺灣桃園國際機場 第二航廈')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              桃園機場 T2
+            </button>
+            <button class="pill-btn primary" onclick="openGoogleMap('Fukuoka Airport International Terminal 福岡空港国際線')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              福岡機場國際線
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Return Flight -->
+      <div class="card flight-card">
+        <div class="flight-head return">
+          <span>回程 · 2026/12/22 (週二)</span>
+          <span class="flight-badge">馬來西亞亞航 AK1511</span>
+        </div>
+        <div class="flight-body">
+          <div class="flight-route">
+            <div>
+              <div class="airport-code">FUK</div>
+              <div class="airport-time">16:10</div>
+              <div class="airport-name">福岡機場 國際線 I</div>
+            </div>
+            <div class="flight-mid">
+              <span>2 小時 45 分</span>
+              <div class="flight-line"></div>
+              <span>直飛</span>
+            </div>
+            <div>
+              <div class="airport-code">TPE</div>
+              <div class="airport-time">17:55</div>
+              <div class="airport-name">臺灣桃園國際機場 T1</div>
+            </div>
+          </div>
+          <div class="flight-meta-grid">
+            <div class="meta-kv"><span>艙等</span><strong>經濟艙</strong></div>
+            <div class="meta-kv"><span>機型</span><strong>空中巴士 A321neo (中型)</strong></div>
+            <div class="meta-kv"><span>建議抵達機場</span><strong>13:40 前報到</strong></div>
+            <div class="meta-kv"><span>抵達航廈</span><strong>桃園機場 第一航廈 (T1)</strong></div>
+          </div>
+          <div class="flight-footer">
+            <button class="pill-btn accent" onclick="openGoogleMap('Fukuoka Airport International Terminal 福岡空港国際線')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              前往福岡機場 I
+            </button>
+            <button class="pill-btn" onclick="openGoogleMap('臺灣桃園國際機場 第一航廈')">
+              桃園機場 T1
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <span>住宿資訊</span>
+        <span>4 晚 · 已確認</span>
+      </div>
+
+      <!-- Hotel Card -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+          <div>
+            <h2 style="margin:0; font-size:18px;">Richmond Hotel 博多站前</h2>
+            <div style="font-size:13px; color:var(--ink-muted); margin-top:2px;">リッチモンドホテル博多駅前</div>
+          </div>
+          <span class="cat-tag cat-hotel">tripla 預訂</span>
+        </div>
+
+        <div class="res-box">
+          <div style="min-width:0; flex:1;">
+            <div style="font-size:11px; color:var(--green); font-weight:700;">預約號碼（僅存於本機，不上傳雲端）</div>
+            <div id="hotelResCodeDisplay" class="res-code" style="word-break:break-all;">尚未設定</div>
+          </div>
+          <div style="display:flex; gap:6px; flex-shrink:0;">
+            <button id="copyResBtn" class="subtle-btn" style="background:#FFFFFF; color:var(--green); display:none;" onclick="copyResCode()">複製</button>
+            <button class="subtle-btn" style="background:#FFFFFF; color:var(--ink);" onclick="editResCode()">設定</button>
+          </div>
+        </div>
+
+        <div class="flight-meta-grid" style="margin-top:8px; border-top:none; padding-top:0;">
+          <div class="meta-kv"><span>入住日期</span><strong>2026/12/18 (五)</strong></div>
+          <div class="meta-kv"><span>退房日期</span><strong>2026/12/22 (二)</strong></div>
+          <div class="meta-kv"><span>住宿天數</span><strong>4 晚</strong></div>
+          <div class="meta-kv"><span>聯絡電話</span><strong>+81 92-433-0011</strong></div>
+        </div>
+
+        <div style="margin-top:12px; font-size:13px; color:#475569; background:#F8FAFC; padding:10px 12px; border-radius:10px;">
+          <div><strong>日文地址：</strong>〒812-0012 福岡県福岡市博多区博多駅中央街6-17</div>
+          <div style="margin-top:4px;"><strong>交通位置：</strong>JR 博多站「筑紫口」步行約 4 分鐘</div>
+          <div style="margin-top:4px; font-size:12px; color:var(--ink-muted);">收據下載：2026/12/22 00:00 (+09:00) 後可於 tripla.ai 下載</div>
+        </div>
+
+        <div class="btn-row">
+          <button class="pill-btn accent" onclick="openGoogleMap('Richmond Hotel Hakata Ekimae リッチモンドホテル博多駅前 福岡県福岡市博多区博多駅中央街6-17')">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Google Map 導航
+          </button>
+          <button class="pill-btn gold" onclick="openModal('taxiModal')">
+            給計程車司機看
+          </button>
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="pill-btn primary" onclick="openVoucherModal()">
+            查看 / 上傳飯店預訂憑證（僅存手機本機）
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHECKLIST -->
+    <section id="tab-checklist" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h2 style="margin:0; font-size:17px;">行前準備與冬日打包清單</h2>
+            <div style="font-size:12px; color:var(--ink-muted); margin-top:2px;">福岡 12 月氣溫約 5°C – 12°C，建議洋蔥式穿搭</div>
+          </div>
+          <div id="checkProgressText" style="font-size:14px; font-weight:800; color:var(--green);">0/0</div>
+        </div>
+        <div class="progress-bar-wrap">
+          <div id="checkProgressFill" class="progress-bar-fill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div id="checklistContainer"></div>
+
+      <div class="card">
+        <div style="font-size:13px; font-weight:700; margin-bottom:6px;">新增自訂攜帶物品</div>
+        <div class="inline-add">
+          <input id="newCheckInput" class="text-input" type="text" placeholder="例如：暖暖包、購物袋..." />
+          <button class="pill-btn primary" style="flex:0 0 auto; padding:0 16px;" onclick="addCheckItem()">新增</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TOOLS -->
+    <section id="tab-tools" class="tab-panel">
+      <!-- Offline Currency Converter -->
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2 style="margin:0; font-size:16px;">離線匯率換算 (JPY ⇄ TWD)</h2>
+          <div style="display:flex; align-items:center; gap:6px; font-size:12px; color:var(--ink-muted);">
+            <span>匯率</span>
+            <input id="fxRate" type="number" step="0.001" value="0.215" style="width:68px; padding:4px 6px; border:1px solid var(--border); border-radius:6px; text-align:center; font-weight:700;" oninput="saveFxRate()" />
+          </div>
+        </div>
+        <div class="fx-grid">
+          <div>
+            <label style="font-size:11px; color:var(--ink-muted); font-weight:700;">日圓 (JPY ¥)</label>
+            <input id="jpyInput" class="fx-input" type="number" inputmode="decimal" placeholder="1000" oninput="convertFromJpy()" />
+          </div>
+          <div style="font-size:18px; color:var(--ink-light); padding-top:18px;">⇄</div>
+          <div>
+            <label style="font-size:11px; color:var(--ink-muted); font-weight:700;">台幣 (TWD NT$)</label>
+            <input id="twdInput" class="fx-input" type="number" inputmode="decimal" placeholder="215" oninput="convertFromTwd()" />
+          </div>
+        </div>
+        <div class="chip-row">
+          <button class="chip" onclick="setJpy(500)">¥500</button>
+          <button class="chip" onclick="setJpy(1000)">¥1,000</button>
+          <button class="chip" onclick="setJpy(3000)">¥3,000</button>
+          <button class="chip" onclick="setJpy(5500)">¥5,500 (免稅門檻)</button>
+          <button class="chip" onclick="setJpy(10000)">¥10,000</button>
+        </div>
+      </div>
+
+      <!-- Useful Japanese Phrases -->
+      <div class="card">
+        <h2 style="margin:0 0 10px; font-size:16px;">旅遊實用日語（點擊放大給店員看）</h2>
+        <div id="phraseList"></div>
+      </div>
+
+      <!-- Emergency Info -->
+      <div class="card">
+        <h2 style="margin:0 0 10px; font-size:16px;">日本緊急聯絡資訊</h2>
+        <div style="font-size:13px; display:flex; flex-direction:column; gap:8px;">
+          <div style="display:flex; justify-content:space-between;"><span>警察局</span><strong>110</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>救護車 / 火警</span><strong>119</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>訪日外國人急難熱線 (24H 中文)</span><strong>050-3816-2787</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>台北駐福岡辦事處</span><strong>092-734-2810</strong></div>
+          <div style="display:flex; justify-content:space-between;"><span>Richmond Hotel 博多站前</span><strong>092-433-0011</strong></div>
+        </div>
+      </div>
+
+      <!-- Offline Install & Data Backup -->
+      <div class="card">
+        <h2 style="margin:0 0 8px; font-size:16px;">手機離線安裝與行程備份</h2>
+        <p style="font-size:13px; color:var(--ink-muted); margin:0 0 12px;">
+          <strong>iPhone (Safari)：</strong>點底部「分享」圖示 → 選擇「加入主畫面」。<br/>
+          <strong>Android (Chrome)：</strong>點右上角選單 → 選擇「安裝應用程式」或「加到主畫面」。<br/>
+          開啟過一次後，所有行程、機酒資訊與飯店憑證皆已快取，沒網路也能隨時查看！
+        </p>
+        <div class="btn-row">
+          <button class="pill-btn" onclick="exportData()">匯出備份 (JSON)</button>
+          <button class="pill-btn" onclick="document.getElementById('importFile').click()">匯入備份</button>
+          <input id="importFile" type="file" accept="application/json" style="display:none" onchange="importData(event)" />
+        </div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="pill-btn" style="color:var(--accent);" onclick="resetAllData()">恢復預設行程資料</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="itinerary" onclick="switchTab('itinerary')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>行程</span>
+      </button>
+      <button class="nav-btn" data-tab="booking" onclick="switchTab('booking')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+        <span>機酒</span>
+      </button>
+      <button class="nav-btn" data-tab="checklist" onclick="switchTab('checklist')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>清單</span>
+      </button>
+      <button class="nav-btn" data-tab="tools" onclick="switchTab('tools')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>工具</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: Add / Edit Stop -->
+  <div id="stopModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('stopModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="stopModalTitle">新增行程</h3>
+        <button class="subtle-btn" onclick="closeModal('stopModal')">關閉</button>
+      </div>
+      <input type="hidden" id="editStopId" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <div class="form-group">
+          <label>時間</label>
+          <input id="fTime" class="text-input" type="text" placeholder="例如 14:30" />
+        </div>
+        <div class="form-group">
+          <label>分類</label>
+          <select id="fCat" class="text-input">
+            <option value="spot">景點</option>
+            <option value="food">美食</option>
+            <option value="shop">購物</option>
+            <option value="transit">交通</option>
+            <option value="hotel">住宿</option>
+            <option value="flight">航班</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>行程名稱</label>
+        <input id="fTitle" class="text-input" type="text" placeholder="例如：太宰府天滿宮" />
+      </div>
+      <div class="form-group">
+        <label>日文名稱或地點（用於 Google Map 搜尋）</label>
+        <input id="fQuery" class="text-input" type="text" placeholder="例如：太宰府天満宮 福岡県" />
+      </div>
+      <div class="form-group">
+        <label>自訂 Google Map 連結（選填，留空則自動用上方地點搜尋）</label>
+        <input id="fMapUrl" class="text-input" type="url" placeholder="https://maps.app.goo.gl/..." />
+      </div>
+      <div class="form-group">
+        <label>備註 / 交通方式</label>
+        <textarea id="fNote" class="text-input" rows="3" placeholder="交通路線、必點菜單、營業時間..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button id="deleteStopBtn" class="pill-btn" style="color:var(--accent); display:none;" onclick="deleteCurrentStop()">刪除此行程</button>
+        <button class="pill-btn primary" onclick="saveStop()">儲存行程</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Hotel Voucher Image (Local-only, never uploaded) -->
+  <div id="voucherModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('voucherModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>飯店預訂憑證（僅存手機本機）</h3>
+        <button class="subtle-btn" onclick="closeModal('voucherModal')">關閉</button>
+      </div>
+      <div id="voucherEmpty" style="text-align:center; padding:26px 14px; background:#F8FAFC; border:1px dashed var(--border); border-radius:12px;">
+        <div style="font-size:14px; font-weight:700; color:var(--ink);">尚未加入預訂憑證圖片</div>
+        <p style="font-size:12px; color:var(--ink-muted); margin:6px 0 14px;">
+          選擇手機相簿裡的訂房截圖，圖片只會儲存在你的手機瀏覽器裡供離線出示，不會上傳到任何伺服器。
+        </p>
+        <button class="pill-btn primary" onclick="document.getElementById('voucherFileInput').click()">從手機選擇憑證圖片</button>
+      </div>
+      <div id="voucherPreviewWrap" style="display:none;">
+        <img id="voucherPreviewImg" alt="飯店預訂確認憑證" class="voucher-img" />
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="pill-btn" onclick="document.getElementById('voucherFileInput').click()">更換圖片</button>
+          <button class="pill-btn" style="color:var(--accent);" onclick="clearVoucherImage()">移除圖片</button>
+        </div>
+      </div>
+      <input id="voucherFileInput" type="file" accept="image/*" style="display:none" onchange="handleVoucherUpload(event)" />
+    </div>
+  </div>
+
+  <!-- MODAL: Taxi Card -->
+  <div id="taxiModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('taxiModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3>計程車司機卡</h3>
+        <button class="subtle-btn" onclick="closeModal('taxiModal')">關閉</button>
+      </div>
+      <div class="taxi-card">
+        <div style="font-size:13px; color:#94A3B8;">運転手さん、こちらまでお願いします</div>
+        <div class="taxi-jp-name">リッチモンドホテル<br/>博多駅前</div>
+        <div class="taxi-jp-addr">〒812-0012<br/>福岡県福岡市博多区博多駅中央街6-17</div>
+        <div style="margin-top:14px; font-size:15px; color:#FDE68A; font-weight:700;">TEL: 092-433-0011</div>
+      </div>
+      <div class="btn-row">
+        <button class="pill-btn primary" onclick="copyText('〒812-0012 福岡県福岡市博多区博多駅中央街6-17 リッチモンドホテル博多駅前', '已複製日文地址')">複製日文地址</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Big Phrase Display -->
+  <div id="phraseModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('phraseModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="pmZh">日語小卡</h3>
+        <button class="subtle-btn" onclick="closeModal('phraseModal')">關閉</button>
+      </div>
+      <div class="taxi-card">
+        <div id="pmJp" style="font-size:28px; font-weight:800; line-height:1.45;"></div>
+        <div id="pmRomaji" style="margin-top:12px; font-size:14px; color:#CBD5E1;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'fukuoka_trip_2026_v1';
+
+    const CATEGORY_META = {
+      flight:  { label: '航班', cls: 'cat-flight' },
+      transit: { label: '交通', cls: 'cat-transit' },
+      hotel:   { label: '住宿', cls: 'cat-hotel' },
+      food:    { label: '美食', cls: 'cat-food' },
+      spot:    { label: '景點', cls: 'cat-spot' },
+      shop:    { label: '購物', cls: 'cat-shop' }
+    };
+
+    const DEFAULT_DATA = {
+      activeDay: 0,
+      fxRate: 0.215,
+      days: [
+        {
+          id: 'd1',
+          dayNum: 'Day 1',
+          date: '12/18 (五)',
+          theme: '抵達福岡・博多聖誕市集',
+          subtitle: '桃園出發 → 飯店寄放行李 → 博多運河城與聖誕點燈',
+          stops: [
+            {
+              id: 's1-1', time: '05:30', cat: 'flight', done: false,
+              title: '桃園國際機場 T2 報到｜長榮 BR106',
+              query: '臺灣桃園國際機場 第二航廈',
+              note: '08:00 起飛 → 11:15 抵達福岡機場國際線 (飛行 2h15m，波音 787-10，含機上餐點)。建議提早 2.5 小時抵達辦理托運。'
+            },
+            {
+              id: 's1-2', time: '11:15', cat: 'transit', done: false,
+              title: '抵達福岡機場國際線 → 前往博多站',
+              query: 'Fukuoka Airport International Terminal 福岡空港国際線',
+              note: '入境後可搭「西鐵巴士直達博多站」(約 15–20 分鐘)，或搭免費接駁車至國內線轉乘地鐵空港線（2 站即達博多站）。'
+            },
+            {
+              id: 's1-3', time: '13:00', cat: 'hotel', done: false,
+              title: 'Richmond Hotel 博多站前（寄放行李 / Check-in）',
+              query: 'Richmond Hotel Hakata Ekimae リッチモンドホテル博多駅前 福岡県福岡市博多区博多駅中央街6-17',
+              note: '住宿 4 晚（12/18–12/22），距離博多站筑紫口步行約 4 分鐘。預約號碼與憑證可於「機酒」分頁本機保存。'
+            },
+            {
+              id: 's1-4', time: '13:45', cat: 'food', done: false,
+              title: '午餐：博多一双 博多駅東本店（或 ShinShin 拉麵）',
+              query: '博多一双 博多駅東本店',
+              note: '超濃郁「泡系」豚骨拉麵，離飯店非常近！若排隊人潮太多，也可改吃博多 DEITOS 麵街道的 ShinShin 拉麵。'
+            },
+            {
+              id: 's1-5', time: '15:30', cat: 'spot', done: false,
+              title: '櫛田神社 ＆ 川端通商店街',
+              query: '櫛田神社 福岡市博多区',
+              note: '博多總鎮守，神社內常設華麗的「飾山笠」花車，順道散步逛老牌川端通商店街。'
+            },
+            {
+              id: 's1-6', time: '17:30', cat: 'shop', done: false,
+              title: '博多運河城 Canal City Hakata',
+              query: 'キャナルシティ博多 Canal City Hakata',
+              note: '逛街、看整點水舞燈光秀，冬季有聖誕節特別裝飾。'
+            },
+            {
+              id: 's1-7', time: '19:30', cat: 'spot', done: false,
+              title: 'JR 博多站前廣場 聖誕市集 ＆ 冬季點燈',
+              query: 'JR博多駅前広場',
+              note: '12 月福岡必看！絕美藍白色光之街燈飾、熱紅酒馬克杯與聖誕小物攤位。晚餐可順道在博多站吃牛腸鍋（もつ鍋 楽天地 / おおやま）。'
+            }
+          ]
+        },
+        {
+          id: 'd2',
+          dayNum: 'Day 2',
+          date: '12/19 (六)',
+          theme: '太宰府天滿宮・天神逛街聖誕夜',
+          subtitle: '參道梅枝餅 → 星巴克概念店 → 天神地下街與百貨',
+          stops: [
+            {
+              id: 's2-1', time: '09:00', cat: 'transit', done: false,
+              title: '博多巴士總站搭「旅人號」直達太宰府',
+              query: '博多バスターミナル',
+              note: '博多巴士總站 1F 第 11 號乘車處搭直達巴士「旅人」至太宰府（約 40 分鐘），免轉車最輕鬆！'
+            },
+            {
+              id: 's2-2', time: '10:00', cat: 'spot', done: false,
+              title: '太宰府天滿宮 ＆ 隈研吾星巴克概念店',
+              query: '太宰府天満宮 福岡県太宰府市',
+              note: '祭祀學問之神菅原道真。必吃現烤「梅枝餅」（かさの家 / やす武）與明太子茶泡飯，拍隈研吾木構星巴克。'
+            },
+            {
+              id: 's2-3', time: '13:30', cat: 'transit', done: false,
+              title: '西鐵電車：太宰府 → 西鐵福岡（天神）',
+              query: '西鉄福岡（天神）駅',
+              note: '搭西鐵太宰府線於「二日市」轉乘急行/特急至西鐵福岡(天神)站，約 30 分鐘。'
+            },
+            {
+              id: 's2-4', time: '14:30', cat: 'shop', done: false,
+              title: '天神地下街、PARCO、大丸百貨 ＆ 大名區選物',
+              query: '天神地下街 福岡市中央区',
+              note: '歐洲風格地下街不怕冷風，周邊有岩田屋、PARCO、LOFT、大名潮牌咖啡廳與藥妝店。'
+            },
+            {
+              id: 's2-5', time: '18:30', cat: 'food', done: false,
+              title: '晚餐：極味屋 漢堡排（天神 PARCO）或 燒肉',
+              query: '極味や 福岡パルコ店',
+              note: '福岡人氣鐵板伊萬里牛漢堡排，建議避開尖峰或提前抽號碼牌。'
+            },
+            {
+              id: 's2-6', time: '20:15', cat: 'spot', done: false,
+              title: '天神市役所前廣場 聖誕市集',
+              query: '福岡市役所西側ふれあい広場',
+              note: '和博多站不同風格的聖誕市集，超多可愛聖誕老人雕像與現場音樂演出！'
+            }
+          ]
+        },
+        {
+          id: 'd3',
+          dayNum: 'Day 3',
+          date: '12/20 (日)',
+          theme: '門司港懷舊一日遊・中洲屋台',
+          subtitle: '復古紅磚港區 → 燒咖哩 → 唐戶市場 → 中洲夜宵',
+          stops: [
+            {
+              id: 's3-1', time: '08:45', cat: 'transit', done: false,
+              title: 'JR 博多站 → 小倉 → 門司港站',
+              query: 'JR博多駅',
+              note: '搭 JR 鹿兒島本線快速或特急 Sonic 至小倉轉車至門司港（約 1 小時 20 分）。若想改去「糸島海景」也可直接點編輯修改！'
+            },
+            {
+              id: 's3-2', time: '10:30', cat: 'spot', done: false,
+              title: '門司港懷舊區 ＆ 藍翼門司吊橋',
+              query: '門司港レトロ 福岡県北九州市',
+              note: '欣賞國家重要文化財「門司港車站」、舊門司三井俱樂部與開合式人行吊橋（整點開橋）。'
+            },
+            {
+              id: 's3-3', time: '12:00', cat: 'food', done: false,
+              title: '午餐：門司港名物 燒咖哩（Bear Fruits / 伽哩本舗）',
+              query: '焼きカレー 門司港 Bear Fruits',
+              note: '熱騰騰起司焗烤咖哩配半熟蛋，冬天吃超級過癮！若時間充裕也可搭 5 分鐘聯絡船到對岸下關「唐戶市場」（週日有壽司市集）。'
+            },
+            {
+              id: 's3-4', time: '16:30', cat: 'transit', done: false,
+              title: '返回博多站休息放戰利品',
+              query: 'Richmond Hotel Hakata Ekimae リッチモンドホテル博多駅前',
+              note: '回飯店稍作休息、添件保暖外套準備逛夜市。'
+            },
+            {
+              id: 's3-5', time: '19:00', cat: 'food', done: false,
+              title: '中洲屋台街（那珂川畔）',
+              query: '中洲屋台街 福岡市博多区',
+              note: '體驗福岡最具代表性的屋台文化！推薦烤雞串、明太子玉子燒、關東煮與豚骨拉麵，記得先看菜單標價。'
+            }
+          ]
+        },
+        {
+          id: 'd4',
+          dayNum: 'Day 4',
+          date: '12/21 (一)',
+          theme: '大濠公園・福岡塔・LaLaport 鋼彈',
+          subtitle: '湖畔散步 → 海濱百道夕陽夜景 → 1:1 實物大鋼彈',
+          stops: [
+            {
+              id: 's4-1', time: '09:30', cat: 'spot', done: false,
+              title: '大濠公園 ＆ 福岡城跡（舞鶴公園）',
+              query: '大濠公園 福岡市中央区',
+              note: '地鐵空港線至「大濠公園站」。在湖畔星巴克喝杯熱咖啡，悠閒散步欣賞冬日湖景與日本庭園。'
+            },
+            {
+              id: 's4-2', time: '12:00', cat: 'food', done: false,
+              title: '午餐：福岡美術館周邊 或 六本松人氣咖啡廳',
+              query: '大濠公園 ランチ 福岡',
+              note: '推薦「FUGLEN FUKUOKA」（博多）或大濠公園附近的「& LOCALS」稻荷壽司與八女茶。'
+            },
+            {
+              id: 's4-3', time: '14:30', cat: 'spot', done: false,
+              title: 'LaLaport 福岡 ＆ 1:1 實物大 ν鋼彈立像',
+              query: 'ららぽーと福岡 実物大νガンダム立像',
+              note: '從博多站搭 JR 鹿兒島本線 1 站至「竹下站」步行 9 分鐘，或博多巴士總站搭直達公車。整點有鋼彈聲光演出，商場超好逛！'
+            },
+            {
+              id: 's4-4', time: '17:00', cat: 'spot', done: false,
+              title: '福岡塔 ＆ 海濱百道公園夜景',
+              query: '福岡タワー 福岡市早良区',
+              note: '12 月福岡日落約 17:15，可一次收下夕陽與夜景，塔身冬季還會點亮巨型聖誕樹燈飾！'
+            },
+            {
+              id: 's4-5', time: '20:00', cat: 'food', done: false,
+              title: '晚餐：博多站 AMU PLAZA / KITTE 博多美食街',
+              query: 'KITTE博多 福岡市博多区',
+              note: '回博多站大啖「博多もつ鍋 おおやま」、天婦羅ひらお、或迴轉壽司。'
+            }
+          ]
+        },
+        {
+          id: 'd5',
+          dayNum: 'Day 5',
+          date: '12/22 (二)',
+          theme: '柳橋市場・伴手禮採買・搭機返台',
+          subtitle: '退房寄放行李 → 最後採買 → 16:10 AK1511 飛往台北',
+          stops: [
+            {
+              id: 's5-1', time: '09:00', cat: 'hotel', done: false,
+              title: 'Richmond Hotel 退房 ＆ 寄放行李',
+              query: 'Richmond Hotel Hakata Ekimae リッチモンドホテル博多駅前',
+              note: '確認護照、退稅單與隨身物品無遺漏。今日 00:00 (+09:00) 後可於 tripla.ai 下載住宿收據。'
+            },
+            {
+              id: 's5-2', time: '09:30', cat: 'food', done: false,
+              title: '柳橋連合市場（博多的廚房）',
+              query: '柳橋連合市場 福岡市中央区',
+              note: '逛在地海鮮市場，推薦「柳橋食堂」海鮮丼、高松蒲鉾魚板與現做明太子。'
+            },
+            {
+              id: 's5-3', time: '11:30', cat: 'shop', done: false,
+              title: '博多站 Ming 名店街・阪急百貨最後伴手禮採買',
+              query: 'マイング博多駅',
+              note: '必買伴手禮：博多通りもん（通饅頭）、めんべい（明太子仙貝）、努努雞、PRESS BUTTER SAND 甘王草莓限定款、如水庵筑紫麻糬。'
+            },
+            {
+              id: 's5-4', time: '13:15', cat: 'transit', done: false,
+              title: '回飯店領行李 → 前往福岡機場國際線',
+              query: 'Fukuoka Airport International Terminal 福岡空港国際線',
+              note: '建議最晚 13:40 抵達福岡機場國際線報到！搭計程車從博多站筑紫口出發約 15 分鐘（車資約 ¥1,500–¥2,000），提大行李最省力。'
+            },
+            {
+              id: 's5-5', time: '16:10', cat: 'flight', done: false,
+              title: '福岡機場 I 起飛｜馬來西亞亞航 AK1511',
+              query: '臺灣桃園國際機場 第一航廈',
+              note: '16:10 FUK 國際線起飛 → 17:55 抵達桃園機場第一航廈 T1（飛行 2h45m，空中巴士 A321neo）。平安回家！'
+            }
+          ]
+        }
+      ],
+      checklist: [
+        { id: 'c1', cat: '證件與金融', text: '護照（確認效期 6 個月以上）', done: false },
+        { id: 'c2', cat: '證件與金融', text: 'Visit Japan Web 預先填寫 ＆ 截圖 QR Code', done: false },
+        { id: 'c3', cat: '證件與金融', text: '海外回饋信用卡（2 張備用）＋ 日幣現金', done: false },
+        { id: 'c4', cat: '證件與金融', text: '手機 IC 卡（Suica / ICOCA / PASMO）加值', done: false },
+        { id: 'c5', cat: '網路與電子', text: '日本 eSIM / 實體 SIM 卡（確認開通方式）', done: false },
+        { id: 'c6', cat: '網路與電子', text: '行動電源（限隨身手提，不可托運）＆ 充電線', done: false },
+        { id: 'c7', cat: '冬季穿搭', text: '防風保暖大衣 / 羽絨外套（室內暖氣強，洋蔥式穿法）', done: false },
+        { id: 'c8', cat: '冬季穿搭', text: '發熱衣、圍巾、手套、好走的防滑鞋', done: false },
+        { id: 'c9', cat: '藥品與小物', text: '常備藥品、護唇膏、保濕乳液（日本冬天很乾）', done: false },
+        { id: 'c10', cat: '藥品與小物', text: '摺疊購物袋（日本塑膠袋皆需付費）', done: false }
+      ]
+    };
+
+    const PHRASES = [
+      { zh: '請問可以寄放行李嗎？', jp: '荷物を預かってもらえますか？', romaji: 'Nimotsu o azukatte moraemasu ka?' },
+      { zh: '我要辦理入住，這是預約號碼', jp: 'チェックインをお願いします。予約番号はこちらです。', romaji: 'Chekku-in o onegaishimasu.' },
+      { zh: '請問可以免稅嗎？', jp: '免税（めんぜい）はできますか？', romaji: 'Menzei wa dekimasu ka?' },
+      { zh: '不好意思，我要點餐 / 結帳', jp: 'すみません、注文 / お会計をお願いします。', romaji: 'Sumimasen, chūmon / okaikei o onegaishimasu.' },
+      { zh: '請問可以用信用卡 / 交通卡付款嗎？', jp: 'クレジットカード / ICカードは使えますか？', romaji: 'Kurejitto kādo / IC kādo wa tsukaemasu ka?' },
+      { zh: '這個不要加蔥 / 不要辣', jp: 'ネギ抜きで / 辛くないのでお願いします。', romaji: 'Negi nuki de / Karakunai no de onegaishimasu.' }
+    ];
+
+    let appState = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.days)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('儲存空間已滿，無法保存變更');
+      }
+    }
+
+    /* Online / Offline Indicator */
+    function updateOnlineStatus() {
+      const badge = document.getElementById('netBadge');
+      const text = document.getElementById('netText');
+      if (navigator.onLine) {
+        badge.className = 'net-badge online';
+        text.textContent = '已連線 · 可用 Map';
+      } else {
+        badge.className = 'net-badge offline';
+        text.textContent = '離線模式';
+      }
+    }
+    window.addEventListener('online', () => { updateOnlineStatus(); showToast('網路已恢復，可直接開啟 Google Maps'); });
+    window.addEventListener('offline', () => { updateOnlineStatus(); showToast('已進入離線模式，行程與憑證皆可正常查看'); });
+
+    /* Tab Switching */
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabName);
+      });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /* Google Maps Opener */
+    function openGoogleMap(query, customUrl) {
+      const url = (customUrl && customUrl.trim())
+        ? customUrl.trim()
+        : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
+
+      if (!navigator.onLine) {
+        copyText(query, '目前離線：已複製地點名稱，連網後即可導航');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    /* Render Itinerary */
+    function renderItinerary() {
+      const strip = document.getElementById('dayStrip');
+      strip.innerHTML = appState.days.map((d, idx) => `
+        <button class="day-pill ${idx === appState.activeDay ? 'active' : ''}" onclick="selectDay(${idx})">
+          <span class="d-num">${escapeHtml(d.dayNum)}</span>
+          <span class="d-date">${escapeHtml(d.date)}</span>
+        </button>
+      `).join('');
+
+      const day = appState.days[appState.activeDay];
+      const doneCount = day.stops.filter(s => s.done).length;
+      document.getElementById('dayBanner').innerHTML = `
+        <div>
+          <h2 class="day-banner-title">${escapeHtml(day.theme)}</h2>
+          <div class="day-banner-sub">${escapeHtml(day.subtitle)}</div>
+        </div>
+        <div class="day-progress">${doneCount} / ${day.stops.length} 完成</div>
+      `;
+
+      const list = document.getElementById('timelineList');
+      if (!day.stops.length) {
+        list.innerHTML = `<div class="card" style="text-align:center; color:var(--ink-muted);">這天還沒有安排行程，點擊下方按鈕新增吧！</div>`;
+        return;
+      }
+
+      list.innerHTML = day.stops.map(stop => {
+        const cat = CATEGORY_META[stop.cat] || CATEGORY_META.spot;
+        return `
+          <article class="stop-card ${stop.done ? 'done' : ''}">
+            <div class="stop-top">
+              <button class="check-btn" aria-label="標記完成" onclick="toggleStopDone('${stop.id}')">
+                ${stop.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+              </button>
+              <div class="stop-body">
+                <div class="stop-meta">
+                  <span class="stop-time">${escapeHtml(stop.time || '--:--')}</span>
+                  <span class="cat-tag ${cat.cls}">${cat.label}</span>
+                </div>
+                <h3 class="stop-title">${escapeHtml(stop.title)}</h3>
+                ${stop.query ? `<div class="stop-jp">${escapeHtml(stop.query)}</div>` : ''}
+                ${stop.note ? `<div class="stop-note">${escapeHtml(stop.note)}</div>` : ''}
+              </div>
+            </div>
+            <div class="stop-actions">
+              <button class="map-btn" onclick="openGoogleMap(${JSON.stringify(stop.query || stop.title).replace(/"/g, '&quot;')}, ${JSON.stringify(stop.mapUrl || '').replace(/"/g, '&quot;')})">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Google Map
+              </button>
+              <div class="icon-action-group">
+                <button class="subtle-btn" onclick="copyText(${JSON.stringify(stop.query || stop.title).replace(/"/g, '&quot;')}, '已複製地點')">複製</button>
+                <button class="subtle-btn" onclick="openStopModal('${stop.id}')">編輯</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectDay(idx) {
+      appState.activeDay = idx;
+      saveState();
+      renderItinerary();
+    }
+
+    function toggleStopDone(stopId) {
+      const day = appState.days[appState.activeDay];
+      const stop = day.stops.find(s => s.id === stopId);
+      if (stop) {
+        stop.done = !stop.done;
+        saveState();
+        renderItinerary();
+      }
+    }
+
+    /* Add / Edit Stop Modal */
+    function openStopModal(stopId) {
+      const day = appState.days[appState.activeDay];
+      const delBtn = document.getElementById('deleteStopBtn');
+      if (stopId) {
+        const stop = day.stops.find(s => s.id === stopId);
+        if (!stop) return;
+        document.getElementById('stopModalTitle').textContent = '編輯行程';
+        document.getElementById('editStopId').value = stop.id;
+        document.getElementById('fTime').value = stop.time || '';
+        document.getElementById('fCat').value = stop.cat || 'spot';
+        document.getElementById('fTitle').value = stop.title || '';
+        document.getElementById('fQuery').value = stop.query || '';
+        document.getElementById('fMapUrl').value = stop.mapUrl || '';
+        document.getElementById('fNote').value = stop.note || '';
+        delBtn.style.display = 'inline-flex';
+      } else {
+        document.getElementById('stopModalTitle').textContent = `新增行程（${day.dayNum} ${day.date}）`;
+        document.getElementById('editStopId').value = '';
+        document.getElementById('fTime').value = '';
+        document.getElementById('fCat').value = 'spot';
+        document.getElementById('fTitle').value = '';
+        document.getElementById('fQuery').value = '';
+        document.getElementById('fMapUrl').value = '';
+        document.getElementById('fNote').value = '';
+        delBtn.style.display = 'none';
+      }
+      openModal('stopModal');
+    }
+
+    function saveStop() {
+      const title = document.getElementById('fTitle').value.trim();
+      if (!title) { showToast('請輸入行程名稱'); return; }
+      const day = appState.days[appState.activeDay];
+      const id = document.getElementById('editStopId').value;
+      const payload = {
+        time: document.getElementById('fTime').value.trim() || '彈性',
+        cat: document.getElementById('fCat').value,
+        title,
+        query: document.getElementById('fQuery').value.trim() || title,
+        mapUrl: document.getElementById('fMapUrl').value.trim(),
+        note: document.getElementById('fNote').value.trim()
+      };
+
+      if (id) {
+        const idx = day.stops.findIndex(s => s.id === id);
+        if (idx >= 0) day.stops[idx] = { ...day.stops[idx], ...payload };
+      } else {
+        day.stops.push({ id: 's-' + Date.now(), done: false, ...payload });
+      }
+      day.stops.sort((a, b) => (a.time || '99:99').localeCompare(b.time || '99:99'));
+      saveState();
+      renderItinerary();
+      closeModal('stopModal');
+      showToast('已儲存行程（離線保存）');
+    }
+
+    function deleteCurrentStop() {
+      const id = document.getElementById('editStopId').value;
+      if (!id) return;
+      const day = appState.days[appState.activeDay];
+      day.stops = day.stops.filter(s => s.id !== id);
+      saveState();
+      renderItinerary();
+      closeModal('stopModal');
+      showToast('已刪除行程');
+    }
+
+    /* Checklist */
+    function renderChecklist() {
+      const items = appState.checklist;
+      const done = items.filter(i => i.done).length;
+      document.getElementById('checkProgressText').textContent = `${done}/${items.length}`;
+      const pct = items.length ? Math.round((done / items.length) * 100) : 0;
+      document.getElementById('checkProgressFill').style.width = pct + '%';
+
+      const groups = {};
+      items.forEach(item => {
+        const g = item.cat || '自訂項目';
+        if (!groups[g]) groups[g] = [];
+        groups[g].push(item);
+      });
+
+      const container = document.getElementById('checklistContainer');
+      container.innerHTML = Object.entries(groups).map(([cat, list]) => `
+        <div class="card" style="padding:12px 16px;">
+          <div style="font-size:13px; font-weight:700; color:var(--ink-muted); margin-bottom:4px;">${escapeHtml(cat)}</div>
+          ${list.map(item => `
+            <div class="check-row ${item.done ? 'checked' : ''}">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')" />
+              <span class="check-label" onclick="toggleCheckItem('${item.id}')">${escapeHtml(item.text)}</span>
+              <button class="subtle-btn" style="padding:4px 7px; font-size:11px;" onclick="removeCheckItem('${item.id}')">✕</button>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function toggleCheckItem(id) {
+      const item = appState.checklist.find(i => i.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        renderChecklist();
+      }
+    }
+
+    function addCheckItem() {
+      const input = document.getElementById('newCheckInput');
+      const text = input.value.trim();
+      if (!text) return;
+      appState.checklist.push({ id: 'c-' + Date.now(), cat: '自訂項目', text, done: false });
+      input.value = '';
+      saveState();
+      renderChecklist();
+      showToast('已新增到打包清單');
+    }
+
+    function removeCheckItem(id) {
+      appState.checklist = appState.checklist.filter(i => i.id !== id);
+      saveState();
+      renderChecklist();
+    }
+
+    /* Currency Converter */
+    function initFx() {
+      document.getElementById('fxRate').value = appState.fxRate || 0.215;
+      document.getElementById('jpyInput').value = 1000;
+      convertFromJpy();
+    }
+    function saveFxRate() {
+      const r = parseFloat(document.getElementById('fxRate').value);
+      if (r > 0) {
+        appState.fxRate = r;
+        saveState();
+        convertFromJpy();
+      }
+    }
+    function convertFromJpy() {
+      const rate = parseFloat(document.getElementById('fxRate').value) || 0.215;
+      const jpy = parseFloat(document.getElementById('jpyInput').value);
+      document.getElementById('twdInput').value = isNaN(jpy) ? '' : Math.round(jpy * rate);
+    }
+    function convertFromTwd() {
+      const rate = parseFloat(document.getElementById('fxRate').value) || 0.215;
+      const twd = parseFloat(document.getElementById('twdInput').value);
+      document.getElementById('jpyInput').value = isNaN(twd) ? '' : Math.round(twd / rate);
+    }
+    function setJpy(val) {
+      document.getElementById('jpyInput').value = val;
+      convertFromJpy();
+    }
+
+    /* Phrases */
+    function renderPhrases() {
+      document.getElementById('phraseList').innerHTML = PHRASES.map((p, i) => `
+        <div class="phrase-card" onclick="openPhrase(${i})">
+          <div class="phrase-zh">${escapeHtml(p.zh)}</div>
+          <div class="phrase-jp">${escapeHtml(p.jp)}</div>
+          <div class="phrase-romaji">${escapeHtml(p.romaji)}</div>
+        </div>
+      `).join('');
+    }
+    function openPhrase(idx) {
+      const p = PHRASES[idx];
+      document.getElementById('pmZh').textContent = p.zh;
+      document.getElementById('pmJp').textContent = p.jp;
+      document.getElementById('pmRomaji').textContent = p.romaji;
+      openModal('phraseModal');
+    }
+
+    /* Backup / Restore */
+    function exportData() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fukuoka-2026-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出行程備份檔');
+    }
+
+    function importData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!Array.isArray(data.days)) throw new Error('Invalid');
+          appState = data;
+          saveState();
+          renderItinerary();
+          renderChecklist();
+          initFx();
+          showToast('已成功匯入行程備份');
+        } catch (e) {
+          showToast('檔案格式錯誤，無法匯入');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetAllData() {
+      if (!confirm('確定要恢復成預設的福岡 5 天行程與打包清單嗎？（自訂修改會被覆蓋）')) return;
+      appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveState();
+      renderItinerary();
+      renderChecklist();
+      initFx();
+      showToast('已恢復預設行程');
+    }
+
+    /* Utilities */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(msg || '已複製')).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg || '已複製'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
+    }
+
+    /* Register Service Worker for 100% Offline Support */
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    const VOUCHER_IMG_KEY = 'fukuoka_trip_2026_voucher_img';
+    const RES_CODE_KEY = 'fukuoka_trip_2026_res_code';
+
+    function renderHotelPrivateData() {
+      const code = localStorage.getItem(RES_CODE_KEY) || '';
+      const disp = document.getElementById('hotelResCodeDisplay');
+      const copyBtn = document.getElementById('copyResBtn');
+      if (code) {
+        disp.textContent = code;
+        disp.style.color = 'var(--green)';
+        copyBtn.style.display = 'inline-flex';
+      } else {
+        disp.textContent = '點擊右側「設定」存入本機';
+        disp.style.color = 'var(--ink-muted)';
+        copyBtn.style.display = 'none';
+      }
+    }
+
+    function editResCode() {
+      const current = localStorage.getItem(RES_CODE_KEY) || '';
+      const next = prompt('輸入飯店預約號碼（只儲存在你的手機，不上傳網路）：', current);
+      if (next === null) return;
+      const trimmed = next.trim();
+      if (trimmed) {
+        localStorage.setItem(RES_CODE_KEY, trimmed);
+        showToast('已在本機保存預約號碼');
+      } else {
+        localStorage.removeItem(RES_CODE_KEY);
+        showToast('已清除預約號碼');
+      }
+      renderHotelPrivateData();
+    }
+
+    function copyResCode() {
+      const code = localStorage.getItem(RES_CODE_KEY);
+      if (code) copyText(code, '已複製預約號碼');
+    }
+
+    function openVoucherModal() {
+      const dataUrl = localStorage.getItem(VOUCHER_IMG_KEY);
+      const emptyEl = document.getElementById('voucherEmpty');
+      const prevWrap = document.getElementById('voucherPreviewWrap');
+      const prevImg = document.getElementById('voucherPreviewImg');
+      if (dataUrl) {
+        prevImg.src = dataUrl;
+        emptyEl.style.display = 'none';
+        prevWrap.style.display = 'block';
+      } else {
+        emptyEl.style.display = 'block';
+        prevWrap.style.display = 'none';
+      }
+      openModal('voucherModal');
+    }
+
+    function handleVoucherUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          // Resize if very large so it easily fits in localStorage offline
+          const maxW = 1200;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          try {
+            const compressed = canvas.toDataURL('image/jpeg', 0.82);
+            localStorage.setItem(VOUCHER_IMG_KEY, compressed);
+            openVoucherModal();
+            showToast('憑證已存於本機（離線可查看）');
+          } catch (e) {
+            showToast('圖片太大無法儲存，請換一張較小的截圖');
+          }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function clearVoucherImage() {
+      localStorage.removeItem(VOUCHER_IMG_KEY);
+      openVoucherModal();
+      showToast('已移除本機憑證圖片');
+    }
+
+    /* Initialize */
+    updateOnlineStatus();
+    renderItinerary();
+    renderChecklist();
+    renderPhrases();
+    renderHotelPrivateData();
+    initFx();
+  </script>
+</body>
+</html>
