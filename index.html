@@ -932,24 +932,24 @@
           <div class="flight-route">
             <div>
               <div class="airport-code">FUK</div>
-              <div class="airport-time">16:10</div>
+              <div class="airport-time">16:20</div>
               <div class="airport-name">福岡機場 國際線 I</div>
             </div>
             <div class="flight-mid">
-              <span>2 小時 45 分</span>
+              <span>2 小時 50 分</span>
               <div class="flight-line"></div>
               <span>直飛</span>
             </div>
             <div>
               <div class="airport-code">TPE</div>
-              <div class="airport-time">17:55</div>
+              <div class="airport-time">18:10</div>
               <div class="airport-name">臺灣桃園國際機場 T1</div>
             </div>
           </div>
           <div class="flight-meta-grid">
             <div class="meta-kv"><span>艙等</span><strong>經濟艙</strong></div>
             <div class="meta-kv"><span>機型</span><strong>空中巴士 A321neo (中型)</strong></div>
-            <div class="meta-kv"><span>建議抵達機場</span><strong>13:40 前報到</strong></div>
+            <div class="meta-kv"><span>建議抵達機場</span><strong>13:50 前報到</strong></div>
             <div class="meta-kv"><span>抵達航廈</span><strong>桃園機場 第一航廈 (T1)</strong></div>
           </div>
           <div class="flight-footer">
@@ -1245,7 +1245,7 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'fukuoka_trip_2026_v1';
+    const STORAGE_KEY = 'fukuoka_trip_2026_v2';
 
     const CATEGORY_META = {
       flight:  { label: '航班', cls: 'cat-flight' },
@@ -1264,50 +1264,44 @@
           id: 'd1',
           dayNum: 'Day 1',
           date: '12/18 (五)',
-          theme: '抵達福岡・博多聖誕市集',
-          subtitle: '桃園出發 → 飯店寄放行李 → 博多運河城與聖誕點燈',
+          theme: '抵達福岡・川端通・中洲屋台',
+          subtitle: '08:00-11:15 飛抵福岡 → 飯店寄放行李 → 櫛田神社 → 鍋物 ＆ 小金ちゃん宵夜',
           stops: [
             {
-              id: 's1-1', time: '05:30', cat: 'flight', done: false,
-              title: '桃園國際機場 T2 報到｜長榮 BR106',
+              id: 's1-1', time: '08:00', cat: 'flight', done: false,
+              title: '桃園機場 T2 → 福岡機場國際線｜長榮 BR106',
               query: '臺灣桃園國際機場 第二航廈',
-              note: '08:00 起飛 → 11:15 抵達福岡機場國際線 (飛行 2h15m，波音 787-10，含機上餐點)。建議提早 2.5 小時抵達辦理托運。'
+              note: '08:00 起飛 → 11:15 抵達福岡機場國際線（波音 787-10，含餐點）。建議提早 2.5 小時辦理登機報到。'
             },
             {
-              id: 's1-2', time: '11:15', cat: 'transit', done: false,
-              title: '抵達福岡機場國際線 → 前往博多站',
-              query: 'Fukuoka Airport International Terminal 福岡空港国際線',
-              note: '入境後可搭「西鐵巴士直達博多站」(約 15–20 分鐘)，或搭免費接駁車至國內線轉乘地鐵空港線（2 站即達博多站）。'
-            },
-            {
-              id: 's1-3', time: '13:00', cat: 'hotel', done: false,
-              title: 'Richmond Hotel 博多站前（寄放行李 / Check-in）',
+              id: 's1-2', time: '下午', cat: 'hotel', done: false,
+              title: '抵達福岡 → 前往飯店寄放行李',
               query: 'Richmond Hotel Hakata Ekimae リッチモンドホテル博多駅前 福岡県福岡市博多区博多駅中央街6-17',
-              note: '住宿 4 晚（12/18–12/22），距離博多站筑紫口步行約 4 分鐘。預約號碼與憑證可於「機酒」分頁本機保存。'
+              note: '入住 Richmond Hotel 博多站前（4 晚，12/18–12/22），距離 JR 博多站筑紫口步行約 4 分鐘。'
             },
             {
-              id: 's1-4', time: '13:45', cat: 'food', done: false,
-              title: '午餐：博多一双 博多駅東本店（或 ShinShin 拉麵）',
-              query: '博多一双 博多駅東本店',
-              note: '超濃郁「泡系」豚骨拉麵，離飯店非常近！若排隊人潮太多，也可改吃博多 DEITOS 麵街道的 ShinShin 拉麵。'
+              id: 's1-3', time: '傍晚', cat: 'shop', done: false,
+              title: '川端通商店街',
+              query: '川端通商店街 福岡市博多区',
+              note: '博多最具歷史感的拱廊商店街，有許多在地美食、伴手禮與雜貨，就在櫛田神社旁。'
             },
             {
-              id: 's1-5', time: '15:30', cat: 'spot', done: false,
-              title: '櫛田神社 ＆ 川端通商店街',
+              id: 's1-4', time: '傍晚', cat: 'spot', done: false,
+              title: '櫛田神社',
               query: '櫛田神社 福岡市博多区',
-              note: '博多總鎮守，神社內常設華麗的「飾山笠」花車，順道散步逛老牌川端通商店街。'
+              note: '博多總鎮守，境內常設華麗的「飾山笠」花車，順道參拜拍照。'
             },
             {
-              id: 's1-6', time: '17:30', cat: 'shop', done: false,
-              title: '博多運河城 Canal City Hakata',
-              query: 'キャナルシティ博多 Canal City Hakata',
-              note: '逛街、看整點水舞燈光秀，冬季有聖誕節特別裝飾。'
+              id: 's1-5', time: '晚餐', cat: 'food', done: false,
+              title: '牛腸鍋 或 水炊鍋',
+              query: '博多 もつ鍋 水炊き',
+              note: '冬天來福岡必吃暖呼呼鍋物！牛腸鍋推薦「もつ鍋 おおやま / 楽天地」，水炊鍋推薦「博多華味鳥 / 濱田屋」。'
             },
             {
-              id: 's1-7', time: '19:30', cat: 'spot', done: false,
-              title: 'JR 博多站前廣場 聖誕市集 ＆ 冬季點燈',
-              query: 'JR博多駅前広場',
-              note: '12 月福岡必看！絕美藍白色光之街燈飾、熱紅酒馬克杯與聖誕小物攤位。晚餐可順道在博多站吃牛腸鍋（もつ鍋 楽天地 / おおやま）。'
+              id: 's1-6', time: '宵夜', cat: 'food', done: false,
+              title: '中洲屋台「小金ちゃん」',
+              query: '屋台 小金ちゃん 福岡市中央区天神',
+              note: '福岡超人氣老字號屋台，必點招牌「炒拉麵（焼きラーメン）」、明太子玉子燒與關東煮！'
             }
           ]
         },
@@ -1315,44 +1309,38 @@
           id: 'd2',
           dayNum: 'Day 2',
           date: '12/19 (六)',
-          theme: '太宰府天滿宮・天神逛街聖誕夜',
-          subtitle: '參道梅枝餅 → 星巴克概念店 → 天神地下街與百貨',
+          theme: '糸島海鮮・PayPay 巨蛋・和牛燒肉',
+          subtitle: '糸島海邊海鮮 → 福岡軟銀鷹主場 → 運河城/天神地下街 → 黑毛和牛燒肉',
           stops: [
             {
-              id: 's2-1', time: '09:00', cat: 'transit', done: false,
-              title: '博多巴士總站搭「旅人號」直達太宰府',
-              query: '博多バスターミナル',
-              note: '博多巴士總站 1F 第 11 號乘車處搭直達巴士「旅人」至太宰府（約 40 分鐘），免轉車最輕鬆！'
+              id: 's2-1', time: '午餐', cat: 'food', done: false,
+              title: '糸島海邊享用海鮮',
+              query: '糸島 海鮮 福岡県糸島市',
+              note: '前往糸島看海吹風、品嚐新鮮海產與海鮮丼，冬季也有機會吃到糸島牡蠣小屋！'
             },
             {
-              id: 's2-2', time: '10:00', cat: 'spot', done: false,
-              title: '太宰府天滿宮 ＆ 隈研吾星巴克概念店',
-              query: '太宰府天満宮 福岡県太宰府市',
-              note: '祭祀學問之神菅原道真。必吃現烤「梅枝餅」（かさの家 / やす武）與明太子茶泡飯，拍隈研吾木構星巴克。'
+              id: 's2-2', time: '下午', cat: 'spot', done: false,
+              title: '福岡 PayPay 巨蛋（福岡軟銀鷹主場）',
+              query: 'みずほPayPayドーム福岡',
+              note: '返回福岡市區參觀福岡軟銀鷹主場（Mizuho PayPay Dome），周邊還有 BOSS E・ZO FUKUOKA 與海濱百道。'
             },
             {
-              id: 's2-3', time: '13:30', cat: 'transit', done: false,
-              title: '西鐵電車：太宰府 → 西鐵福岡（天神）',
-              query: '西鉄福岡（天神）駅',
-              note: '搭西鐵太宰府線於「二日市」轉乘急行/特急至西鐵福岡(天神)站，約 30 分鐘。'
+              id: 's2-3', time: '傍晚', cat: 'shop', done: false,
+              title: '博多運河城 Canal City Hakata',
+              query: 'キャナルシティ博多 Canal City Hakata',
+              note: '傍晚逛街選項 A：大型複合商場，可看整點水舞燈光秀與冬季聖誕裝飾。'
             },
             {
-              id: 's2-4', time: '14:30', cat: 'shop', done: false,
-              title: '天神地下街、PARCO、大丸百貨 ＆ 大名區選物',
+              id: 's2-4', time: '傍晚', cat: 'shop', done: false,
+              title: '天神地下街（備選逛街點）',
               query: '天神地下街 福岡市中央区',
-              note: '歐洲風格地下街不怕冷風，周邊有岩田屋、PARCO、LOFT、大名潮牌咖啡廳與藥妝店。'
+              note: '傍晚逛街選項 B：歐風室內地下街不怕冷風，串聯 PARCO、大丸、岩田屋與藥妝選物店。'
             },
             {
-              id: 's2-5', time: '18:30', cat: 'food', done: false,
-              title: '晚餐：極味屋 漢堡排（天神 PARCO）或 燒肉',
-              query: '極味や 福岡パルコ店',
-              note: '福岡人氣鐵板伊萬里牛漢堡排，建議避開尖峰或提前抽號碼牌。'
-            },
-            {
-              id: 's2-6', time: '20:15', cat: 'spot', done: false,
-              title: '天神市役所前廣場 聖誕市集',
-              query: '福岡市役所西側ふれあい広場',
-              note: '和博多站不同風格的聖誕市集，超多可愛聖誕老人雕像與現場音樂演出！'
+              id: 's2-5', time: '晚餐', cat: 'food', done: false,
+              title: '黑毛和牛燒肉',
+              query: '黒毛和牛 焼肉 福岡 博多 天神',
+              note: '大啖入口即化的九州黑毛和牛燒肉！（推薦：焼肉 蓮、Nikuya Nikuichi 肉一、多牛等，建議提前預約）'
             }
           ]
         },
@@ -1360,38 +1348,26 @@
           id: 'd3',
           dayNum: 'Day 3',
           date: '12/20 (日)',
-          theme: '門司港懷舊一日遊・中洲屋台',
-          subtitle: '復古紅磚港區 → 燒咖哩 → 唐戶市場 → 中洲夜宵',
+          theme: '柳川水鄉遊船・蒸鰻魚飯',
+          subtitle: '天神搭西鐵前往柳川 → 60 分鐘水鄉遊船 → 必吃柳川蒸鰻魚飯',
           stops: [
             {
-              id: 's3-1', time: '08:45', cat: 'transit', done: false,
-              title: 'JR 博多站 → 小倉 → 門司港站',
-              query: 'JR博多駅',
-              note: '搭 JR 鹿兒島本線快速或特急 Sonic 至小倉轉車至門司港（約 1 小時 20 分）。若想改去「糸島海景」也可直接點編輯修改！'
+              id: 's3-1', time: '上午', cat: 'transit', done: false,
+              title: '西鐵福岡（天神）站 → 搭西鐵電車前往柳川',
+              query: '西鉄福岡（天神）駅',
+              note: '搭乘西鐵天神大牟田線特急至「西鐵柳川站」（車程約 50 分鐘），站內也可購買「柳川特盛套票」。'
             },
             {
-              id: 's3-2', time: '10:30', cat: 'spot', done: false,
-              title: '門司港懷舊區 ＆ 藍翼門司吊橋',
-              query: '門司港レトロ 福岡県北九州市',
-              note: '欣賞國家重要文化財「門司港車站」、舊門司三井俱樂部與開合式人行吊橋（整點開橋）。'
+              id: 's3-2', time: '上午', cat: 'spot', done: false,
+              title: '柳川遊船漫遊水鄉（約 60 分鐘）',
+              query: '柳川川下り 福岡県柳川市',
+              note: '搭乘傳統手搖扁舟悠遊護城河水鄉，聽船夫唱傳統歌謠；12 月冬季還可能搭到特色「暖桌船（こたつ舟）」！'
             },
             {
-              id: 's3-3', time: '12:00', cat: 'food', done: false,
-              title: '午餐：門司港名物 燒咖哩（Bear Fruits / 伽哩本舗）',
-              query: '焼きカレー 門司港 Bear Fruits',
-              note: '熱騰騰起司焗烤咖哩配半熟蛋，冬天吃超級過癮！若時間充裕也可搭 5 分鐘聯絡船到對岸下關「唐戶市場」（週日有壽司市集）。'
-            },
-            {
-              id: 's3-4', time: '16:30', cat: 'transit', done: false,
-              title: '返回博多站休息放戰利品',
-              query: 'Richmond Hotel Hakata Ekimae リッチモンドホテル博多駅前',
-              note: '回飯店稍作休息、添件保暖外套準備逛夜市。'
-            },
-            {
-              id: 's3-5', time: '19:00', cat: 'food', done: false,
-              title: '中洲屋台街（那珂川畔）',
-              query: '中洲屋台街 福岡市博多区',
-              note: '體驗福岡最具代表性的屋台文化！推薦烤雞串、明太子玉子燒、關東煮與豚骨拉麵，記得先看菜單標價。'
+              id: 's3-3', time: '午餐', cat: 'food', done: false,
+              title: '柳川必吃蒸鰻魚飯（せいろ蒸し）',
+              query: '元祖本吉屋 柳川 せいろ蒸し',
+              note: '下船處周邊即有多家百年老店（如元祖本吉屋、若松屋），醬香入味、熱騰騰木盒蒸飯冬天吃超滿足！'
             }
           ]
         },
@@ -1399,38 +1375,32 @@
           id: 'd4',
           dayNum: 'Day 4',
           date: '12/21 (一)',
-          theme: '大濠公園・福岡塔・LaLaport 鋼彈',
-          subtitle: '湖畔散步 → 海濱百道夕陽夜景 → 1:1 實物大鋼彈',
+          theme: 'Dacomecca 麵包・太宰府・一蘭合格拉麵',
+          subtitle: '博多超人氣麵包店 → 西鐵太宰府參拜逛參道 → 五角形一蘭合格拉麵',
           stops: [
             {
-              id: 's4-1', time: '09:30', cat: 'spot', done: false,
-              title: '大濠公園 ＆ 福岡城跡（舞鶴公園）',
-              query: '大濠公園 福岡市中央区',
-              note: '地鐵空港線至「大濠公園站」。在湖畔星巴克喝杯熱咖啡，悠閒散步欣賞冬日湖景與日本庭園。'
+              id: 's4-1', time: '早上', cat: 'food', done: false,
+              title: 'Dacomecca 麵包店（ダコメッカ）',
+              query: 'DACOMECCA ダコメッカ 福岡市博多区博多駅前4-14-1',
+              note: '離飯店超近的福岡爆紅排隊麵包店（AMAM DACOTAN 姊妹店）！必買明太子法國麵包、炭烤香腸麵包，建議一早前往。'
             },
             {
-              id: 's4-2', time: '12:00', cat: 'food', done: false,
-              title: '午餐：福岡美術館周邊 或 六本松人氣咖啡廳',
-              query: '大濠公園 ランチ 福岡',
-              note: '推薦「FUGLEN FUKUOKA」（博多）或大濠公園附近的「& LOCALS」稻荷壽司與八女茶。'
+              id: 's4-2', time: '下午', cat: 'spot', done: false,
+              title: '太宰府天滿宮 ＆ 特色參道（梅枝餅）',
+              query: '太宰府天満宮 福岡県太宰府市',
+              note: '搭乘西鐵前往太宰府站，參拜學問之神菅原道真，沿途必吃現烤「梅枝餅」（かさの家 / やす武）。'
             },
             {
-              id: 's4-3', time: '14:30', cat: 'spot', done: false,
-              title: 'LaLaport 福岡 ＆ 1:1 實物大 ν鋼彈立像',
-              query: 'ららぽーと福岡 実物大νガンダム立像',
-              note: '從博多站搭 JR 鹿兒島本線 1 站至「竹下站」步行 9 分鐘，或博多巴士總站搭直達公車。整點有鋼彈聲光演出，商場超好逛！'
+              id: 's4-3', time: '下午', cat: 'food', done: false,
+              title: '星巴克太宰府天滿宮表參道店',
+              query: 'スターバックス コーヒー 太宰府天満宮表参道店',
+              note: '建築大師隈研吾設計的木構交織概念店，太宰府參道必拍打卡點。'
             },
             {
-              id: 's4-4', time: '17:00', cat: 'spot', done: false,
-              title: '福岡塔 ＆ 海濱百道公園夜景',
-              query: '福岡タワー 福岡市早良区',
-              note: '12 月福岡日落約 17:15，可一次收下夕陽與夜景，塔身冬季還會點亮巨型聖誕樹燈飾！'
-            },
-            {
-              id: 's4-5', time: '20:00', cat: 'food', done: false,
-              title: '晚餐：博多站 AMU PLAZA / KITTE 博多美食街',
-              query: 'KITTE博多 福岡市博多区',
-              note: '回博多站大啖「博多もつ鍋 おおやま」、天婦羅ひらお、或迴轉壽司。'
+              id: 's4-4', time: '晚餐', cat: 'food', done: false,
+              title: '一蘭合格拉麵（太宰府參道店）',
+              query: '一蘭 太宰府参道店',
+              note: '全球唯一限定！使用「五角形合格碗」、59 公分合格長麵條，滿滿合格寓意超有特色。'
             }
           ]
         },
@@ -1438,38 +1408,20 @@
           id: 'd5',
           dayNum: 'Day 5',
           date: '12/22 (二)',
-          theme: '柳橋市場・伴手禮採買・搭機返台',
-          subtitle: '退房寄放行李 → 最後採買 → 16:10 AK1511 飛往台北',
+          theme: '高速巴士前往福岡機場・搭機返台',
+          subtitle: '退房整理行李 → 搭高速巴士直達福岡機場 → 16:20-18:10 返抵台北',
           stops: [
             {
-              id: 's5-1', time: '09:00', cat: 'hotel', done: false,
-              title: 'Richmond Hotel 退房 ＆ 寄放行李',
-              query: 'Richmond Hotel Hakata Ekimae リッチモンドホテル博多駅前',
-              note: '確認護照、退稅單與隨身物品無遺漏。今日 00:00 (+09:00) 後可於 tripla.ai 下載住宿收據。'
+              id: 's5-1', time: '中午/下午', cat: 'transit', done: false,
+              title: '搭乘高速巴士直達 福岡機場（約 1.5～2 小時）',
+              query: '福岡空港 国際線ターミナル',
+              note: '預留充裕車程時間，建議最晚於起飛前 2.5 小時（約 13:50 前）抵達福岡機場國際線航廈辦理報到與退稅。'
             },
             {
-              id: 's5-2', time: '09:30', cat: 'food', done: false,
-              title: '柳橋連合市場（博多的廚房）',
-              query: '柳橋連合市場 福岡市中央区',
-              note: '逛在地海鮮市場，推薦「柳橋食堂」海鮮丼、高松蒲鉾魚板與現做明太子。'
-            },
-            {
-              id: 's5-3', time: '11:30', cat: 'shop', done: false,
-              title: '博多站 Ming 名店街・阪急百貨最後伴手禮採買',
-              query: 'マイング博多駅',
-              note: '必買伴手禮：博多通りもん（通饅頭）、めんべい（明太子仙貝）、努努雞、PRESS BUTTER SAND 甘王草莓限定款、如水庵筑紫麻糬。'
-            },
-            {
-              id: 's5-4', time: '13:15', cat: 'transit', done: false,
-              title: '回飯店領行李 → 前往福岡機場國際線',
-              query: 'Fukuoka Airport International Terminal 福岡空港国際線',
-              note: '建議最晚 13:40 抵達福岡機場國際線報到！搭計程車從博多站筑紫口出發約 15 分鐘（車資約 ¥1,500–¥2,000），提大行李最省力。'
-            },
-            {
-              id: 's5-5', time: '16:10', cat: 'flight', done: false,
-              title: '福岡機場 I 起飛｜馬來西亞亞航 AK1511',
+              id: 's5-2', time: '16:20', cat: 'flight', done: false,
+              title: '福岡機場國際線 I → 桃園機場 T1｜AK1511',
               query: '臺灣桃園國際機場 第一航廈',
-              note: '16:10 FUK 國際線起飛 → 17:55 抵達桃園機場第一航廈 T1（飛行 2h45m，空中巴士 A321neo）。平安回家！'
+              note: '16:20 FUK 國際線起飛 → 18:10 抵達臺灣桃園國際機場第一航廈 T1。平安返家！'
             }
           ]
         }
